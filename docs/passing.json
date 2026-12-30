@@ -1,0 +1,23 @@
+{
+  "decision": "PASS",
+  "reasons": [],
+  "paired": 500,
+  "mismatches": 0,
+  "upper_95": 0.007624618530903363,
+  "observed_rate": 0.0,
+  "paired_p95_delta_ms": 3,
+  "status_changes": 0,
+  "missing_ids": [],
+  "extra_ids": [],
+  "path_counts": {},
+  "route_counts": {},
+  "examples": [],
+  "policy": {
+    "ignore_paths": [
+      "/request_id"
+    ],
+    "max_mismatch_rate": 0.02,
+    "min_samples": 200,
+    "max_p95_delta_ms": 20
+  }
+}

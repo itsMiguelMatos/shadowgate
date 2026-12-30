@@ -1,0 +1,8 @@
+{
+  "ignore_paths": [
+    "/request_id"
+  ],
+  "max_mismatch_rate": 0.02,
+  "min_samples": 200,
+  "max_p95_delta_ms": 20
+}

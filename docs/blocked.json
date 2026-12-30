@@ -1,0 +1,257 @@
+{
+  "decision": "BLOCK",
+  "reasons": [
+    "HTTP status regressions",
+    "observed mismatch budget exceeded",
+    "paired p95 latency delta exceeded"
+  ],
+  "paired": 500,
+  "mismatches": 46,
+  "upper_95": 0.12053932221976234,
+  "observed_rate": 0.092,
+  "paired_p95_delta_ms": 45,
+  "status_changes": 23,
+  "missing_ids": [],
+  "extra_ids": [],
+  "path_counts": {
+    "/total_cents": 46
+  },
+  "route_counts": {
+    "/checkout/quote": 46
+  },
+  "examples": [
+    {
+      "id": "request-0000",
+      "route": "/checkout/quote",
+      "status_changed": true,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0011",
+      "route": "/checkout/quote",
+      "status_changed": false,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0022",
+      "route": "/checkout/quote",
+      "status_changed": true,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0033",
+      "route": "/checkout/quote",
+      "status_changed": false,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0044",
+      "route": "/checkout/quote",
+      "status_changed": true,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0055",
+      "route": "/checkout/quote",
+      "status_changed": false,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0066",
+      "route": "/checkout/quote",
+      "status_changed": true,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0077",
+      "route": "/checkout/quote",
+      "status_changed": false,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0088",
+      "route": "/checkout/quote",
+      "status_changed": true,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0099",
+      "route": "/checkout/quote",
+      "status_changed": false,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0110",
+      "route": "/checkout/quote",
+      "status_changed": true,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0121",
+      "route": "/checkout/quote",
+      "status_changed": false,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0132",
+      "route": "/checkout/quote",
+      "status_changed": true,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0143",
+      "route": "/checkout/quote",
+      "status_changed": false,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0154",
+      "route": "/checkout/quote",
+      "status_changed": true,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0165",
+      "route": "/checkout/quote",
+      "status_changed": false,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0176",
+      "route": "/checkout/quote",
+      "status_changed": true,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0187",
+      "route": "/checkout/quote",
+      "status_changed": false,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0198",
+      "route": "/checkout/quote",
+      "status_changed": true,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0209",
+      "route": "/checkout/quote",
+      "status_changed": false,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0220",
+      "route": "/checkout/quote",
+      "status_changed": true,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0231",
+      "route": "/checkout/quote",
+      "status_changed": false,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0242",
+      "route": "/checkout/quote",
+      "status_changed": true,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0253",
+      "route": "/checkout/quote",
+      "status_changed": false,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    },
+    {
+      "id": "request-0264",
+      "route": "/checkout/quote",
+      "status_changed": true,
+      "route_changed": false,
+      "paths": [
+        "/total_cents"
+      ]
+    }
+  ],
+  "policy": {
+    "ignore_paths": [
+      "/request_id"
+    ],
+    "max_mismatch_rate": 0.02,
+    "min_samples": 200,
+    "max_p95_delta_ms": 20
+  }
+}
