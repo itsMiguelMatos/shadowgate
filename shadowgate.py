@@ -1,6 +1,6 @@
 """Replay captured response pairs offline; never sends traffic to production."""
 from __future__ import annotations
-import argparse,json,math,random
+import argparse,json,math,random,re
 from pathlib import Path
 from collections import Counter
 
@@ -13,12 +13,17 @@ def strict_object(pairs):
 
 def reject_constant(v):raise ValueError("nonfinite JSON: "+v)
 
+def finite_float(value):
+    number = float(value)
+    if not math.isfinite(number):raise ValueError("nonfinite JSON number")
+    return number
+
 def load(path):
     rows={}
     for i,line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(),1):
         if not line.strip():continue
         try:
-            r=json.loads(line,object_pairs_hook=strict_object,parse_constant=reject_constant)
+            r=json.loads(line,object_pairs_hook=strict_object,parse_constant=reject_constant,parse_float=finite_float)
             id=r["id"]
             if not isinstance(id,str) or not id or id in rows:raise ValueError("invalid or duplicate id")
             if type(r["status"]) is not int or not 100<=r["status"]<=599:raise ValueError("invalid HTTP status")
@@ -65,11 +70,11 @@ def gate(base,candidate,policy):
     if not isinstance(ignored,list) or any(not isinstance(v,str) for v in ignored):
         raise ValueError("ignore_paths must be a list of strings")
     ignore=frozenset(ignored)
-    if any(not isinstance(p,str) or not p.startswith("/") for p in ignore):raise ValueError("ignore paths must be JSON pointers")
+    if any(not isinstance(p,str) or not p.startswith("/") or re.search(r"~(?![01])",p) for p in ignore):raise ValueError("ignore paths must be JSON pointers")
     rate=policy.get("max_mismatch_rate",.02)
     minimum=policy.get("min_samples",200)
     latency_limit=policy.get("max_p95_delta_ms",20)
-    if not 0<rate<1 or type(minimum) is not int or minimum<1 or not math.isfinite(latency_limit) or latency_limit<0:
+    if type(rate) not in (int,float) or not 0<rate<1 or type(minimum) is not int or minimum<1 or type(latency_limit) not in (int,float) or not math.isfinite(latency_limit) or latency_limit<0:
         raise ValueError("invalid release policy")
     missing=sorted(base.keys()-candidate.keys())
     extra=sorted(candidate.keys()-base.keys())
@@ -129,7 +134,7 @@ def main():
     if a.demo:
         demo("examples");a.baseline="examples/baseline.jsonl";a.candidate=f"examples/{a.demo}.jsonl";a.policy="examples/policy.json"
     if not a.baseline or not a.candidate:p.error("provide paired capture files or --demo")
-    policy=json.loads(Path(a.policy).read_text()) if a.policy else {}
+    policy=json.loads(Path(a.policy).read_text(encoding="utf-8"),object_pairs_hook=strict_object,parse_constant=reject_constant,parse_float=finite_float) if a.policy else {}
     r=gate(load(a.baseline),load(a.candidate),policy)
     Path(a.output).write_text(json.dumps(r,indent=2)+"\n",encoding="utf-8")
     from report import render
