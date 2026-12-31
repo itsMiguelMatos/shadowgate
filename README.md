@@ -8,6 +8,8 @@ Shadowgate compares paired baseline and candidate response captures offline. Its
 
 [Passing report](docs/passing.html) · [Blocked report](docs/blocked.html) · [Raw blocked evidence](docs/blocked.json)
 
+[Engineering code review](docs/code-review.md) · [Regression tests](tests/test_review_regressions.py)
+
 ## A failure worth catching
 
 A checkout API is migrated. Both versions receive the same logical requests in a controlled test environment. Request IDs differ between versions by design, but totals and status codes should not.
