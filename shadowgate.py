@@ -20,18 +20,19 @@ def finite_float(value):
 
 def load(path):
     rows={}
-    for i,line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(),1):
-        if not line.strip():continue
-        try:
-            r=json.loads(line,object_pairs_hook=strict_object,parse_constant=reject_constant,parse_float=finite_float)
-            id=r["id"]
-            if not isinstance(id,str) or not id or id in rows:raise ValueError("invalid or duplicate id")
-            if type(r["status"]) is not int or not 100<=r["status"]<=599:raise ValueError("invalid HTTP status")
-            if isinstance(r["latency_ms"],bool) or not math.isfinite(r["latency_ms"]) or r["latency_ms"]<0:raise ValueError("invalid latency")
-            if not isinstance(r["route"],str) or not r["route"]:raise ValueError("invalid route")
-            r["body"]
-            rows[id]=r
-        except (KeyError,ValueError,TypeError) as e:raise ValueError(f"{path}:{i}: {e}") from e
+    with Path(path).open(encoding="utf-8") as source:
+        for i,line in enumerate(source,1):
+            if not line.strip():continue
+            try:
+                r=json.loads(line,object_pairs_hook=strict_object,parse_constant=reject_constant,parse_float=finite_float)
+                id=r["id"]
+                if not isinstance(id,str) or not id or id in rows:raise ValueError("invalid or duplicate id")
+                if type(r["status"]) is not int or not 100<=r["status"]<=599:raise ValueError("invalid HTTP status")
+                if isinstance(r["latency_ms"],bool) or not math.isfinite(r["latency_ms"]) or r["latency_ms"]<0:raise ValueError("invalid latency")
+                if not isinstance(r["route"],str) or not r["route"]:raise ValueError("invalid route")
+                r["body"]
+                rows[id]=r
+            except (KeyError,ValueError,TypeError) as e:raise ValueError(f"{path}:{i}: {e}") from e
     if not rows:raise ValueError("empty capture")
     return rows
 
